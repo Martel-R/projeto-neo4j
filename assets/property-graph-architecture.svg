@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" width="100%" role="img" aria-label="Property Graph Schema and Enterprise Architecture">
+  <defs>
+    <linearGradient id="archBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090D16" />
+      <stop offset="100%" stop-color="#0F172A" />
+    </linearGradient>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8" />
+    </marker>
+    <marker id="arrowEmerald" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34D399" />
+    </marker>
+    <marker id="arrowViolet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#A78BFA" />
+    </marker>
+  </defs>
+
+  <rect width="1200" height="440" rx="16" fill="url(#archBg)" stroke="#1E293B" stroke-width="1.5" />
+
+  <!-- Header -->
+  <text x="36" y="38" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="18" font-weight="800">
+    Enterprise Property Graph Model — Dual Domain Topology (MDM / Fraud Intelligence + Lakehouse LGPD Lineage)
+  </text>
+  <text x="36" y="60" fill="#94A3B8" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="11.5">
+    Index-Free Adjacency O(1) Hop Traversal • Neo4j 5 Vector Index (8D Cosine) • GDS In-Memory Projections (WCC &amp; PageRank)
+  </text>
+
+  <!-- Left Domain Box: MDM, Claims & Fraud Ring Subgraph -->
+  <rect x="28" y="80" width="710" height="332" rx="12" fill="#0B1324" stroke="#1E3A5F" stroke-width="1.2" />
+  <text x="48" y="106" fill="#38BDF8" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="12" font-weight="700">
+    DOMAIN A • MDM ENTITY RESOLUTION, COLLUSION RINGS &amp; HYBRID GRAPHRAG
+  </text>
+
+  <!-- Edges in Domain A -->
+  <line x1="175" y1="185" x2="315" y2="155" stroke="#A78BFA" stroke-width="1.8" marker-end="url(#arrowViolet)" />
+  <text x="210" y="156" fill="#C4B5FD" font-family="'SFMono-Regular', Consolas, monospace" font-size="10">[:RESOLVES_TO]</text>
+
+  <line x1="175" y1="225" x2="315" y2="265" stroke="#38BDF8" stroke-width="1.8" marker-end="url(#arrowCyan)" />
+  <text x="200" y="262" fill="#7DD3FC" font-family="'SFMono-Regular', Consolas, monospace" font-size="10">[:HAS_IDENTIFIER]</text>
+
+  <line x1="130" y1="245" x2="130" y2="330" stroke="#38BDF8" stroke-width="1.8" marker-end="url(#arrowCyan)" />
+  <text x="138" y="294" fill="#7DD3FC" font-family="'SFMono-Regular', Consolas, monospace" font-size="10">[:REPRESENTED_BY]</text>
+
+  <line x1="205" y1="205" x2="465" y2="205" stroke="#34D399" stroke-width="1.8" marker-end="url(#arrowEmerald)" />
+  <text x="296" y="197" fill="#6EE7B7" font-family="'SFMono-Regular', Consolas, monospace" font-size="10">[:FILED_CLAIM]</text>
+
+  <line x1="565" y1="240" x2="565" y2="330" stroke="#34D399" stroke-width="1.8" marker-end="url(#arrowEmerald)" />
+  <text x="575" y="292" fill="#6EE7B7" font-family="'SFMono-Regular', Consolas, monospace" font-size="10">[:PERFORMED_BY]</text>
+
+  <!-- Nodes in Domain A -->
+  <!-- Policyholder -->
+  <rect x="55" y="175" width="150" height="66" rx="10" fill="#0F2942" stroke="#018BFF" stroke-width="1.8" />
+  <text x="130" y="199" text-anchor="middle" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="700">:Policyholder</text>
+  <text x="130" y="217" text-anchor="middle" fill="#93C5FD" font-family="'SFMono-Regular', Consolas, monospace" font-size="10">customer_id (UNIQUE)</text>
+  <text x="130" y="231" text-anchor="middle" fill="#64748B" font-family="'SFMono-Regular', Consolas, monospace" font-size="9.5">source_system, risk_tier</text>
+
+  <!-- GoldenCustomer -->
+  <rect x="320" y="122" width="160" height="58" rx="10" fill="#231542" stroke="#8B5CF6" stroke-width="1.8" />
+  <text x="400" y="146" text-anchor="middle" fill="#F5F3FF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="700">:GoldenCustomer</text>
+  <text x="400" y="164" text-anchor="middle" fill="#C4B5FD" font-family="'SFMono-Regular', Consolas, monospace" font-size="10">WCC Entity Cluster</text>
+
+  <!-- PIIIdentifier -->
+  <rect x="320" y="248" width="165" height="64" rx="10" fill="#1F2937" stroke="#F59E0B" stroke-width="1.6" />
+  <text x="402" y="272" text-anchor="middle" fill="#FEF3C7" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="700">:PIIIdentifier</text>
+  <text x="402" y="289" text-anchor="middle" fill="#FCD34D" font-family="'SFMono-Regular', Consolas, monospace" font-size="10">(id_type, id_hash) KEY</text>
+  <text x="402" y="303" text-anchor="middle" fill="#9CA3AF" font-family="'SFMono-Regular', Consolas, monospace" font-size="9.5">BANK | DEVICE | PHONE</text>
+
+  <!-- Broker -->
+  <rect x="55" y="335" width="150" height="56" rx="10" fill="#172554" stroke="#60A5FA" stroke-width="1.5" />
+  <text x="130" y="359" text-anchor="middle" fill="#EFF6FF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="700">:Broker</text>
+  <text x="130" y="376" text-anchor="middle" fill="#93C5FD" font-family="'SFMono-Regular', Consolas, monospace" font-size="10">Smurfing Channel Check</text>
+
+  <!-- InsuranceClaim (Vector Indexed) -->
+  <rect x="472" y="170" width="242" height="70" rx="10" fill="#062C24" stroke="#10B981" stroke-width="1.8" />
+  <text x="593" y="193" text-anchor="middle" fill="#ECFDF5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="700">:InsuranceClaim</text>
+  <text x="593" y="210" text-anchor="middle" fill="#6EE7B7" font-family="'SFMono-Regular', Consolas, monospace" font-size="10">amount_brl, procedure_code</text>
+  <text x="593" y="226" text-anchor="middle" fill="#34D399" font-family="'SFMono-Regular', Consolas, monospace" font-size="9.5">embedding [Vector Index Cosine]</text>
+
+  <!-- HealthcareProvider -->
+  <rect x="472" y="335" width="242" height="58" rx="10" fill="#2A1225" stroke="#F43F5E" stroke-width="1.6" />
+  <text x="593" y="358" text-anchor="middle" fill="#FFE4E6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="700">:HealthcareProvider</text>
+  <text x="593" y="376" text-anchor="middle" fill="#FDA4AF" font-family="'SFMono-Regular', Consolas, monospace" font-size="10">PageRank Collusion Focal Hub</text>
+
+  <!-- Right Domain Box: Lakehouse Data Lineage & LGPD Governance -->
+  <rect x="758" y="80" width="414" height="332" rx="12" fill="#0B1324" stroke="#1E3A5F" stroke-width="1.2" />
+  <text x="778" y="106" fill="#34D399" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="12" font-weight="700">
+    DOMAIN B • LAKEHOUSE LINEAGE &amp; LGPD DPO AUDIT
+  </text>
+
+  <!-- Lineage Vertical Chain -->
+  <rect x="786" y="124" width="358" height="44" rx="8" fill="#0F172A" stroke="#38BDF8" stroke-width="1.4" />
+  <text x="965" y="144" text-anchor="middle" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="700">:SourceTable (PostgreSQL OLTP • contains_pii=true)</text>
+  <text x="965" y="159" text-anchor="middle" fill="#7DD3FC" font-family="'SFMono-Regular', Consolas, monospace" font-size="9.5">CPF, FULL_NAME, BANK_ACCOUNT, PHONE</text>
+
+  <line x1="965" y1="168" x2="965" y2="188" stroke="#38BDF8" stroke-width="1.6" marker-end="url(#arrowCyan)" />
+
+  <rect x="786" y="192" width="358" height="42" rx="8" fill="#0F172A" stroke="#8B5CF6" stroke-width="1.4" />
+  <text x="965" y="211" text-anchor="middle" fill="#F5F3FF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="700">:PipelineJob (Apache Airflow 3 DAG) -&gt; Bronze</text>
+  <text x="965" y="226" text-anchor="middle" fill="#C4B5FD" font-family="'SFMono-Regular', Consolas, monospace" font-size="9.5">dag_ingest_claims_lakehouse_hourly</text>
+
+  <line x1="880" y1="234" x2="865" y2="264" stroke="#34D399" stroke-width="1.6" marker-end="url(#arrowEmerald)" />
+  <line x1="1050" y1="234" x2="1065" y2="264" stroke="#A78BFA" stroke-width="1.6" marker-end="url(#arrowViolet)" />
+
+  <!-- Masked Branch -->
+  <rect x="778" y="268" width="176" height="122" rx="8" fill="#052E16" stroke="#10B981" stroke-width="1.4" />
+  <text x="866" y="290" text-anchor="middle" fill="#6EE7B7" font-family="'SFMono-Regular', Consolas, monospace" font-size="10.5" font-weight="700">COMPLIANT BRANCH</text>
+  <text x="866" y="312" text-anchor="middle" fill="#ECFDF5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5">BigQuery Silver Masked</text>
+  <text x="866" y="330" text-anchor="middle" fill="#A7F3D0" font-family="'SFMono-Regular', Consolas, monospace" font-size="9.5">pii_masked = true</text>
+  <text x="866" y="354" text-anchor="middle" fill="#ECFDF5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5">Gold Actuarial &amp; BI</text>
+  <text x="866" y="374" text-anchor="middle" fill="#34D399" font-family="'SFMono-Regular', Consolas, monospace" font-size="10" font-weight="700">LGPD PASS</text>
+
+  <!-- Unmasked Violation Branch -->
+  <rect x="968" y="268" width="184" height="122" rx="8" fill="#3B0D18" stroke="#F43F5E" stroke-width="1.4" />
+  <text x="1060" y="290" text-anchor="middle" fill="#FDA4AF" font-family="'SFMono-Regular', Consolas, monospace" font-size="10.5" font-weight="700">UNMASKED LEAK PATH</text>
+  <text x="1060" y="312" text-anchor="middle" fill="#FFE4E6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5">Ad-Hoc Gold Export</text>
+  <text x="1060" y="330" text-anchor="middle" fill="#FECDD3" font-family="'SFMono-Regular', Consolas, monospace" font-size="9.5">NONE(pii_masked = true)</text>
+  <text x="1060" y="354" text-anchor="middle" fill="#FFE4E6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5">External Partner BI</text>
+  <text x="1060" y="374" text-anchor="middle" fill="#FB7185" font-family="'SFMono-Regular', Consolas, monospace" font-size="10" font-weight="700">DPO ALERT TRIGGERED</text>
+</svg>

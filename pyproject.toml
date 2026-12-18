@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "neo4j-graph-intelligence"
+version = "1.0.0"
+description = "Enterprise Graph Data Engineering Showcase: MDM Entity Resolution, Fraud Ring Detection, Data Lineage (LGPD) & Hybrid GraphRAG on Neo4j 5."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+  { name = "Enrique Rodrigues Martel", email = "martel.r@outlook.com" }
+]
+keywords = ["neo4j", "cypher", "graph-database", "mdm", "fraud-detection", "data-lineage", "graphrag", "gds"]
+dependencies = [
+  "neo4j>=5.20.0",
+  "fastapi>=0.110.0",
+  "pydantic>=2.5.0",
+  "uvicorn>=0.27.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0.0",
+  "httpx>=0.26.0",
+]
+
+[project.scripts]
+neo4j-intel = "neo4j_intelligence.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"
