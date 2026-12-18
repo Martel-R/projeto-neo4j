@@ -1,7 +1,7 @@
 <div align="center">
 
 <a href="https://graphacademy.neo4j.com/c/12f017cd-fe07-46b6-a967-66e8eee8a8cf/">
-  <img src="./assets/neo4j-certified-banner.svg" alt="Neo4j Graph Intelligence Platform — Enrique Rodrigues Martel (Neo4j Certified Professional)" width="100%" />
+  <img src="./assets/neo4j-certified-banner.svg?v=2" alt="Neo4j Graph Intelligence Platform — Enrique Rodrigues Martel (Neo4j Certified Professional)" width="100%" />
 </a>
 
 <br />
